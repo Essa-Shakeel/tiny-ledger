@@ -1,0 +1,14 @@
+{
+  "name": "tiny-ledger",
+  "version": "1.0.0",
+  "description": "Double-entry bookkeeping in your browser: journal, trial balance, P&L and balance sheet.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/tiny-ledger/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

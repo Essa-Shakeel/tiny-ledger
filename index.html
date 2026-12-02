@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny Ledger · Free Open-Source Calculator</title>
+<meta name="description" content="Double-entry bookkeeping in your browser: journal, trial balance, P&L and balance sheet.">
+<meta property="og:title" content="Tiny Ledger">
+<meta property="og:description" content="Double-entry bookkeeping in your browser: journal, trial balance, P&L and balance sheet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/tiny-ledger/">
+<meta property="og:image" content="https://essa-shakeel.github.io/tiny-ledger/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/tiny-ledger/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#84 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/tiny-ledger">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Tiny Ledger</h1>
+    <p class="lead">Double-entry bookkeeping in your browser: journal, trial balance, P&L and balance sheet.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Post an entry</h2>
+      <p class="muted">Each entry needs at least two lines, and its debits must equal its credits. The journal is kept in this browser only.</p>
+      <div class="row">
+        <label class="field"><span>Date</span><input type="date" name="date" value="2026-01-31"></label>
+        <label class="field"><span>Memo</span><input type="text" name="memo" value="Shop supplies, Canadian Tire" placeholder="What is this for?"></label>
+      </div>
+      <div id="lines"></div>
+      <div class="actions"><button type="button" id="post">Post entry</button></div>
+      <p class="note" id="msg" role="status"></p>
+      <h2>Reports</h2>
+      <div class="row">
+        <label class="field"><span>From</span><input type="date" name="from" value="2026-01-01"></label>
+        <label class="field"><span>To</span><input type="date" name="to" value="2026-01-31"></label>
+      </div>
+      <label class="field"><span>Ledger account</span><select name="acct" id="acct"></select></label>
+      <div class="actions">
+        <button type="button" id="export" class="ghost">Export JSON</button>
+        <label class="ghost">Import JSON <input type="file" id="import" accept="application/json,.json"></label>
+        <button type="button" id="reset" class="ghost">Reset to sample</button>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Trial balance</h3>
+      <div id="tb"></div>
+      <h3>Income statement</h3>
+      <div id="pl"></div>
+      <h3>Balance sheet</h3>
+      <div id="bs"></div>
+      <h3>General ledger</h3>
+      <div id="ledger"></div>
+      <h3>Journal</h3>
+      <div id="journal"></div>
+      <h3>Chart of accounts</h3>
+      <div id="coa"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Every entry moves money between accounts in equal amounts. Debits go on the left and credits on the right, so each entry must have <code>total debits = total credits</code>. Entries that do not balance are refused.</p>
+    <p>Each account has a normal side. Assets and expenses grow with debits. Liabilities, equity and revenue grow with credits. The ledger keeps a running balance on that side.</p>
+    <p>The trial balance nets every account and lists it on its debit or credit side. Its two totals must match. The income statement is revenue less expenses for the chosen dates. The balance sheet is <code>assets = liabilities + equity</code>, where equity includes the net income to date as retained earnings.</p>
+    <p>The sample is Lakeshore Plumbing Ltd. for January 2026. Its chequing balance ends at 9,722.38 and its net income is 561.83.</p>
+    <p>Limits: this is a learning tool, not bookkeeping software. HST is posted gross, with no input tax credits, and nothing is reconciled to a bank statement. Check your figures with an accountant before you file.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/tiny-ledger">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

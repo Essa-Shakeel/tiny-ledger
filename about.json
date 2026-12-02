@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Chart of accounts with asset, liability, equity, revenue and expense types",
+    "Refuses any entry whose debits and credits do not match",
+    "Trial balance that must balance before the books count as balanced",
+    "Income statement for any date range and balance sheet with retained earnings",
+    "General ledger for each account, with a sample January 2026 business to start from"
+  ],
+  "how": "Each entry posts equal debits and credits. Asset and expense accounts keep debit balances (`debits - credits`). Liability, equity and revenue accounts keep credit balances (`credits - debits`). Net income is revenue less expenses, and retained earnings are added to equity in the balance sheet, so `assets = liabilities + equity` must hold.",
+  "topics": ["bookkeeping", "double-entry", "small-business"]
+}
